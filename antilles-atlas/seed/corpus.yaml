@@ -113,6 +113,17 @@ sources:
       BnF GE D-10885, viewed via Gallica. Issued with Charlevoix; imprint VERIFY.
       D'Anville worked from Paris and did not visit the island.
 
+
+  - key: lascasas-historia
+    author: Bartolomé de las Casas
+    title: Historia de las Indias
+    category: contemporary_chronicle
+    language: Spanish
+    notes: >
+      Read via the 1875-76 Madrid edition (Fuensanta del Valle & Sancho Rayón),
+      Project Gutenberg vol. 2. Written decades after the events; Las Casas was
+      an advocate for Indigenous people, which shapes how he portrays caciques.
+
 derivations:
   - {origin: pane-original, derived: colon-historie, kind: copy}
   - {origin: colon-historie, derived: ulloa-1571, kind: translation}
@@ -244,5 +255,78 @@ claims:
       when_range is when the claim is ABOUT (contact); the 1731 date lives on
       the source's composed_range.
 
+  - key: C005
+    assertion: >
+      Men from Guarionex's village took the Christian images Pané had left in
+      a shrine there, broke them, and buried them in a cultivated field.
+    kind: practice_or_belief
+    subject: taino-hispaniola
+    when_label: c. 1494–1498 (during Pané's stay with Guarionex)
+    when_range: [1494, 1499]
+    research_status: in_progress
+    attachments:
+      - source: arrom-edition
+        role: supports
+        evidence_type: documentary
+        locus: cap. XXVI, pp. 53–55 (Siglo XXI, 3rd ed.)
+        access: informant
+        proximity: contemporary
+        notes: >
+          Pané was absent (left two days earlier); reports what the guardian
+          boys told their elders. Missionary narrator; chapter frames the
+          aftermath as a miracle. "On Guarionex's orders" is his attribution,
+          kept out of this assertion (see C013).
+    notes: >
+      kind is the closest fit: this is an event, not a belief (friction, same
+      as SourceCategory). Checked Mártir (Década I, lib. IX) and Las Casas
+      (Historia, vol. 2): neither narrates the episode. Pané is the only witness.
+
+  - key: C012
+    assertion: Guarionex was by nature peaceful and reluctant to take up arms against the Spaniards.
+    kind: practice_or_belief
+    subject: taino-hispaniola
+    when_label: c. 1494–1498
+    when_range: [1494, 1499]
+    research_status: researched
+    attachments:
+      - source: lascasas-historia
+        role: supports
+        evidence_type: documentary
+        locus: Lib. I, caps. CXV ("hombre de su naturaleza bueno y pacífico") and CXX ("pacífico y manso")
+        access: informant
+        proximity: generational
+        notes: >
+          Las Casas wrote decades later, as an advocate for Indigenous people.
+          Whether he knew Guarionex or relied on others is VERIFY.
+    notes: >
+      kind is the closest fit; ClaimKind has no value for a characterization of a
+      person (same friction as C005). Guarionex has no entity row (same as C006).
+
+  - key: C013
+    assertion: Guarionex ordered his men to take and destroy the Christian images in Pané's shrine.
+    kind: practice_or_belief
+    subject: taino-hispaniola
+    when_label: c. 1494–1498
+    when_range: [1494, 1499]
+    research_status: researched
+    attachments:
+      - source: arrom-edition
+        role: supports
+        evidence_type: documentary
+        locus: cap. XXVI, pp. 53–55 (Siglo XXI, 3rd ed.)
+        access: informant
+        proximity: contemporary
+        notes: >
+          Pané was absent; this is his attribution of the order, by a missionary
+          whose shrine was attacked. Split out of C005 by the one-assertion rule.
+    notes: Irving (1828) doubts Guarionex had any hand in it; secondary, not loaded.
+
 relations:
   - {from: C003, to: C002, kind: disputes}
+
+  - from: C012
+    to: C013
+    kind: disputes
+    notes: >
+      Tension in how the two friars portray Guarionex, not a direct
+      contradiction: Las Casas does not discuss the images episode.

@@ -49,9 +49,9 @@ def client(db, tmp_path):
 
 def test_claims_list_carries_computed_sourcing_status(client):
     status = {c["key"]: c["sourcing_status"] for c in client.get("/claims").json()}
-    assert status == {"C001": "pending", "C002": "sourced", "C003": "sourced",
-                      "C004": "unproven", "C006": "pending", "C011": "sourced"}
-
+    expected = {"C001": "pending", "C002": "sourced", "C003": "sourced",
+                "C004": "unproven", "C006": "pending", "C011": "sourced"}
+    assert {k: status[k] for k in expected} == expected   # new claims don't break this
 
 def test_claims_filter_by_sourcing_and_subject(client):
     assert [c["key"] for c in client.get("/claims?sourcing=unproven").json()] == ["C004"]
