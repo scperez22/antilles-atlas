@@ -18,6 +18,7 @@ const yearInput = document.getElementById("year");
 const body = document.getElementById("panel-body");
 const emptyNote = document.getElementById("map-empty");
 
+const searchInput = document.getElementById("search");
 let allClaims = [];
 let onMap = new Set();   // claim keys with a polygon at the current year
 
@@ -151,6 +152,7 @@ document.getElementById("year-next").addEventListener("click", () => stepYear(1)
 // ---------------------------------------------------------------------------
 
 function showList(onlyKeys = null, heading = null) {
+  setTab("claims");
   body.dataset.view = onlyKeys ? "subset" : "list";
   const claims = onlyKeys ? allClaims.filter((c) => onlyKeys.includes(c.key)) : allClaims;
   const head = heading ?? `${allClaims.length} claims`;
@@ -195,7 +197,7 @@ function attachmentHTML(a) {
     : "";
   return `
     <div class="attachment">
-      <div><span class="who">${esc(s.author ?? s.key)}</span> <span class="role">${esc(words(a.role))}</span></div>
+      <div><button type="button" class="link who" data-source="${esc(s.key)}">${esc(s.author ?? s.key)}</button> <span class="role">${esc(words(a.role))}</span></div>
       <div class="title">${esc(s.title)}${s.composed_label ? `, ${esc(s.composed_label)}` : ""}${s.original_extant ? "" : " (original lost)"}</div>
       <dl class="dims">
         ${dim("Evidence", a.evidence_type, "not recorded")}
@@ -257,6 +259,7 @@ function evidenceHTML(e) {
 }
 
 async function showClaim(key) {
+  setTab("claims");
   body.dataset.view = "detail";
   let c;
   try {
@@ -302,10 +305,170 @@ async function showClaim(key) {
   body.scrollTop = 0;
 }
 
-// One delegated handler for every claim link and back button in the panel.
+// ---------------------------------------------------------------------------
+// tabs
+// ---------------------------------------------------------------------------
+
+function setTab(name) {
+  for (const b of document.querySelectorAll("[data-tab]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.tab === name));
+  }
+}
+
+document.querySelector(".tabs").addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-tab]");
+  if (!tab) return;
+  searchInput.value = "";
+  if (tab.dataset.tab === "sources") showSources();
+  else showList();
+});
+
+// ---------------------------------------------------------------------------
+// panel: source browser
+// ---------------------------------------------------------------------------
+
+// Same order as SourceCategory in models.py.
+const CATEGORIES = [
+  "contemporary_chronicle", "later_transmission", "peer_reviewed_archaeology",
+  "modern_synthesis", "early_modern_synthesis", "site_report", "linguistic",
+];
+let sourceCategory = "";   // remembered while you click in and out of sources
+
+function sourceItemHTML(s) {
+  return `
+    <li class="claim-item">
+      <button type="button" data-source="${esc(s.key)}">
+        <span class="claim-meta">
+          <span>${esc(words(s.category))}</span>
+          ${s.composed_label ? `<span>${esc(s.composed_label)}</span>` : ""}
+          ${s.original_extant ? "" : `<span class="lost">original lost</span>`}
+        </span>
+        <span class="assertion-short">${esc(s.author ?? s.key)}, <i>${esc(s.title)}</i></span>
+      </button>
+    </li>`;
+}
+
+async function showSources() {
+  setTab("sources");
+  body.dataset.view = "sources";
+  const url = sourceCategory ? `/sources?category=${encodeURIComponent(sourceCategory)}` : "/sources";
+  let sources;
+  try {
+    sources = await getJSON(url);
+  } catch (err) {
+    body.innerHTML = `<p class="empty-note">Couldn't load sources: ${esc(err.message)}</p>`;
+    return;
+  }
+  body.innerHTML = `
+    <div class="filter">
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">All categories</option>
+        ${CATEGORIES.map((c) =>
+          `<option value="${c}"${c === sourceCategory ? " selected" : ""}>${esc(words(c))}</option>`).join("")}
+      </select>
+    </div>
+    <p class="list-head">${sources.length} source${sources.length === 1 ? "" : "s"}</p>
+    ${sources.length ? `<ul class="claim-list">${sources.map(sourceItemHTML).join("")}</ul>`
+      : `<p class="empty-note">No sources in this category yet.</p>`}`;
+  document.getElementById("category").addEventListener("change", (e) => {
+    sourceCategory = e.target.value;
+    showSources();
+  });
+}
+
+function edgeList(edges, mine, label) {
+  // mine = "derived" lists where this source came FROM; "origin" lists what came from it.
+  if (!edges.length) return "";
+  const other = mine === "derived" ? "origin" : "derived";
+  return `<h2>${label}</h2><ul class="claim-list relations">
+    ${edges.map((e) => `<li><button type="button" class="link" data-source="${esc(e[other])}">${esc(e[other])}</button>
+      <span class="kind">(${esc(words(e.kind))})</span></li>`).join("")}</ul>`;
+}
+
+async function showSource(key) {
+  setTab("sources");
+  body.dataset.view = "source";
+  let s;
+  try {
+    s = await getJSON(`/sources/${encodeURIComponent(key)}`);
+  } catch (err) {
+    body.innerHTML = `<button type="button" class="back" data-back-sources>All sources</button>
+      <p class="empty-note">Couldn't load ${esc(key)}: ${esc(err.message)}</p>`;
+    return;
+  }
+  const facts = [
+    ["Category", words(s.category)], ["Written", s.composed_label], ["Language", s.language],
+    ["Publisher", s.publisher], ["Place", s.place], ["Published in", s.venue],
+  ].filter(([, v]) => v);
+  const link = s.doi ? `https://doi.org/${s.doi}` : s.url;
+
+  body.innerHTML = `
+    <article class="detail">
+      <button type="button" class="back" data-back-sources>All sources</button>
+      <div class="detail-meta">${esc(s.key)}${s.original_extant ? "" : ` <span class="lost">original lost</span>`}</div>
+      <p class="assertion">${esc(s.author ?? "Unknown author")}, <i>${esc(s.title)}</i></p>
+      <dl class="dims">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${link ? `<p><a class="link" href="${esc(link)}" target="_blank" rel="noopener">${esc(s.doi ? `doi:${s.doi}` : link)}</a></p>` : ""}
+      ${s.notes ? `<h2>Notes on this source</h2><p class="notes">${esc(s.notes.trim())}</p>` : ""}
+      ${edgeList(s.derived_from, "derived", "Comes from")}
+      ${edgeList(s.derivatives, "origin", "Later texts that come from it")}
+      <h2>Cited by</h2>
+      ${s.claims.length
+        ? `<ul class="claim-list relations">${s.claims.map((k) => {
+            const c = allClaims.find((x) => x.key === k);
+            return `<li><button type="button" class="link" data-claim="${esc(k)}">${esc(k)}</button>
+              ${c ? esc(c.assertion) : ""}</li>`;
+          }).join("")}</ul>`
+        : `<p class="empty-note">No claim cites this source directly yet.</p>`}
+    </article>`;
+  body.scrollTop = 0;
+}
+
+// ---------------------------------------------------------------------------
+// panel: search
+// ---------------------------------------------------------------------------
+
+let searchTimer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runSearch, 250);
+});
+
+async function runSearch() {
+  const q = searchInput.value.trim();
+  if (!q) return showList();
+  let r;
+  try {
+    r = await getJSON(`/search?q=${encodeURIComponent(q)}`);
+  } catch (err) {
+    body.innerHTML = `<p class="empty-note">Search failed: ${esc(err.message)}</p>`;
+    return;
+  }
+  if (searchInput.value.trim() !== q) return;   // a newer search is already on its way
+  body.dataset.view = "search";
+  const claimItems = r.claims.map((c) => `
+    <li class="claim-item">
+      <button type="button" data-claim="${esc(c.key)}">
+        <span class="claim-meta"><span class="claim-key">${esc(c.key)}</span>${statusTag(c.sourcing_status)}</span>
+        <span class="assertion-short">${esc(c.assertion)}</span>
+      </button>
+    </li>`).join("");
+  body.innerHTML = `
+    <p class="list-head">${r.claims.length} claim${r.claims.length === 1 ? "" : "s"},
+      ${r.sources.length} source${r.sources.length === 1 ? "" : "s"} match “${esc(q)}”</p>
+    ${r.claims.length ? `<h2 class="result-head">Claims</h2><ul class="claim-list">${claimItems}</ul>` : ""}
+    ${r.sources.length ? `<h2 class="result-head">Sources</h2><ul class="claim-list">${r.sources.map(sourceItemHTML).join("")}</ul>` : ""}
+    ${!r.claims.length && !r.sources.length ? `<p class="empty-note">Nothing matches. Accents don't matter; try fewer words.</p>` : ""}`;
+}
+
+// One delegated handler for every link and back button in the panel.
 body.addEventListener("click", (e) => {
   const claim = e.target.closest("[data-claim]");
   if (claim) return showClaim(claim.dataset.claim);
+  const source = e.target.closest("[data-source]");
+  if (source) return showSource(source.dataset.source);
+  if (e.target.closest("[data-back-sources]")) return showSources();
   if (e.target.closest("[data-back]")) showList();
 });
 

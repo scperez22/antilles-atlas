@@ -22,6 +22,11 @@
     <aside class="panel">
       <header class="panel-head">
         <h1>Antilles Atlas</h1>
+        <div class="search">
+          <label for="search" class="visually-hidden">Search claims and sources</label>
+          <input id="search" type="search" placeholder="Search claims and sources" autocomplete="off">
+        </div>
+        
         <div class="year">
           <label for="year">Boundaries claimed for</label>
           <div class="year-control">
@@ -37,6 +42,11 @@
           <li><span class="swatch pending"></span><b>Pending</b> research not finished</li>
         </ul>
       </header>
+
+      <nav class="tabs" aria-label="Browse">
+        <button type="button" data-tab="claims" aria-pressed="true">Claims</button>
+        <button type="button" data-tab="sources" aria-pressed="false">Sources</button>
+      </nav>
 
       <section id="panel-body" class="panel-body" aria-live="polite"></section>
     </aside>
