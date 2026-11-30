@@ -90,6 +90,7 @@ class ClaimKind(str, enum.Enum):
     COMPARATIVE_EXTENT = "comparative_extent"
     HISTORIOGRAPHIC = "historiographic" # claims about scholarship
     DEMOGRAPHIC = "demographic" #Population size or change (C015-C018)
+    EVENT = "event" #something that happened once 
     COMPOSITE = "composite" #kept for display, never classified
 
 class ResearchStatus(str, enum.Enum):

@@ -55,7 +55,7 @@ def test_claims_list_carries_computed_sourcing_status(client):
 
 def test_claims_filter_by_sourcing_and_subject(client):
     assert [c["key"] for c in client.get("/claims?sourcing=unproven").json()] == ["C004"]
-    assert [c["key"] for c in client.get("/claims?subject=xaragua").json()] == ["C002", "C004", "C006", "C011"]
+    assert [c["key"] for c in client.get("/claims?subject=xaragua").json()] == ["C002", "C004", "C006", "C011", "C019", "C020"]
 
 
 def test_bad_sourcing_filter_is_422(client):

@@ -27,8 +27,8 @@ def claim(db, key):
 
 def test_real_corpus_loads(db, corpus):
     counts = load_seed(db, corpus, SEED_DIR)
-    assert counts == dict(entities=3, sources=14, derivations=5, claims=13,
-                          attachments=10, boundaries=1, relations=5)
+    assert counts == dict(entities=4, sources=15, derivations=5, claims=18,
+                          attachments=15, boundaries=1, relations=6)
 
 
 def test_unsourced_popular_claim_reads_researched_not_unresearched(db, corpus):

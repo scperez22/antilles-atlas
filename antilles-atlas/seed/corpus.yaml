@@ -30,6 +30,12 @@ entities:
     name: Hispaniola, five cacicazgos
     kind: region
     notes: Subject of C003, the historiographic claim about the five-cacicazgo model.
+  - key: anacaona
+    name: Anacaona
+    kind: person
+    notes: >
+      First person entity. Claims about her character and death point here;
+      claims about who ruled Xaraguá (C019) stay on xaragua, like C006.
 
 sources:
   # --- the Pané chain: four rows, one lost ---
@@ -169,6 +175,20 @@ sources:
     notes: >
       Ancient DNA, 174 new individuals. Estimates EFFECTIVE population size;
       the step to census size (at most ~10x) is the authors' assumption.
+
+
+  # --- Anacaona and Xaraguá, 1503 (C019-C023) ---
+  - key: oviedo-historia-general
+    author: Gonzalo Fernández de Oviedo y Valdés
+    title: Historia general y natural de las Indias
+    category: contemporary_chronicle
+    composed_label: first part printed Seville 1535; complete edition 1851-55
+    language: Spanish
+    notes: >
+      Official chronicler of the Indies. Hostile to Indigenous people in ways
+      Las Casas wrote against directly. Chapter numbers taken from The Oviedo
+      Project at Vassar (English translation), now login-only: VERIFY against
+      the Amador de los Ríos edition.
 
 derivations:
   - {origin: pane-original, derived: colon-historie, kind: copy}
@@ -443,6 +463,99 @@ claims:
       when_range is approximate: the estimate covers the dozens of generations
       before the sampled individuals, not one year.
 
+  - key: C019
+    assertion: After Behechío's death, his sister Anacaona governed Xaraguá.
+    kind: attribution_of_rule
+    subject: xaragua
+    when_label: by 1503
+    when_range: [1503, 1504]
+    research_status: researched
+    attachments:
+      - source: lascasas-historia
+        role: supports
+        evidence_type: documentary
+        locus: Lib. II, cap. IX ("por muerte de Behechío, ella el Estado gobernaba")
+        access: informant
+        proximity: generational
+        notes: >
+          Las Casas was living on the island under Ovando, but this chapter
+          does not say he was at Xaraguá. VERIFY whether he names informants.
+
+  - key: C020
+    assertion: At Xaraguá in 1503, Ovando's men burned about eighty assembled caciques inside a house.
+    kind: event
+    subject: xaragua
+    when_label: "1503"
+    when_range: [1503, 1504]
+    research_status: researched
+    attachments:
+      - source: lascasas-historia
+        role: supports
+        evidence_type: documentary
+        locus: Lib. II, cap. IX ("entran 80 señores")
+        access: informant
+        proximity: generational
+        notes: >
+          The same chapter says about 300 lords gathered to receive Ovando; 80 is
+          the number he gives for the house. Single witness so far: Oviedo's
+          account of the same events is not yet read.
+
+  - key: C021
+    assertion: Anacaona was hanged after the killings at Xaraguá.
+    kind: event
+    subject: anacaona
+    when_label: "1503"
+    when_range: [1503, 1504]
+    research_status: researched
+    attachments:
+      - source: lascasas-historia
+        role: supports
+        evidence_type: documentary
+        locus: Lib. II, cap. IX ("por hacelle honra, la ahorcaron")
+        access: informant
+        proximity: generational
+        notes: Las Casas's phrasing is bitterly ironic; the irony is his, not the curator's.
+
+  - key: C022
+    assertion: Anacaona was sexually dissolute in her conduct.
+    kind: practice_or_belief
+    subject: anacaona
+    when_label: before 1503
+    when_range: [1492, 1504]
+    research_status: researched
+    attachments:
+      - source: oviedo-historia-general
+        role: supports
+        evidence_type: documentary
+        locus: Lib. V, cap. III (VERIFY)
+        access: informant
+        proximity: generational
+        notes: >
+          Oviedo frames this through classical and Boccaccio comparisons about
+          lustful queens. A moral characterization by a hostile chronicler,
+          loaded so the atlas can show it as exactly that. Access VERIFY: when
+          Oviedo reached Hispaniola relative to 1503.
+    notes: >
+      Same friction as C012: ClaimKind has no value for characterizing a person.
+
+  - key: C023
+    assertion: Anacaona was a notable, prudent and gracious woman and a friend to the Christians.
+    kind: practice_or_belief
+    subject: anacaona
+    when_label: before 1503
+    when_range: [1492, 1504]
+    research_status: in_progress
+    attachments:
+      - source: lascasas-historia
+        role: supports
+        evidence_type: documentary
+        access: informant
+        proximity: generational
+        notes: >
+          Wording ("una muy notable mujer, muy prudente, muy graciosa ...
+          amicísima de los cristianos") seen only as quoted in press coverage.
+          Locus VERIFY; in_progress until found.
+
 relations:
   - {from: C003, to: C002, kind: disputes}
 
@@ -464,3 +577,10 @@ relations:
   - from: C018
     to: C017
     kind: disputes
+
+  - from: C022
+    to: C023
+    kind: disputes
+    notes: >
+      Two chroniclers' rival portraits of the same woman, as with Guarionex
+      (C012/C013). Las Casas wrote partly in answer to Oviedo.
