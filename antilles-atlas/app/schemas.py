@@ -105,3 +105,10 @@ class SourceDetail(SourceSummary):
     derived_from: list[DerivationEdge]
     derivatives: list[DerivationEdge]
     claims: list[str]   # keys of claims this source is attached to
+
+
+class SearchResults(BaseModel):
+    """GET /search. Claims and sources are separate lists, never mereged into one ranking"""
+    query: str
+    claims: list[ClaimSummary]
+    sources: list[SourceSummary]

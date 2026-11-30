@@ -17,6 +17,7 @@ A claim with no when_range never matches an as_of query.
 from __future__ import annotations
 
 import json
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select, text
@@ -28,7 +29,7 @@ from app.models import (
 )
 from app.schemas import (
     AttachmentOut, BoundaryRef, ClaimDetail, EvidenceProfileOut, ClaimSummary, DerivationEdge, EntityOut,
-    RelationOut, SourceDetail, SourceSummary, YearRange,
+    RelationOut, SearchResults, SourceDetail, SourceSummary, YearRange,
 )
 from app.classify import profile
 from app.sourcing import sourcing_status
@@ -245,3 +246,60 @@ def list_geometries(
             },
         })
     return {"type": "FeatureCollection", "features": features}
+
+#----------------------------------------------------------------------------
+# search
+#----------------------------------------------------------------------------
+
+#Accent folding, so "pand" finds "Pane" and "Pañé".  Lowercasing, so "Xaragua" finds "xaragua". 
+# DONE WITH translate() instead of the unaccent extension, so it adds no
+# migration and works on any Postgres host. Both strings must be the same length.
+
+_ACCENTED = "áàâäãéèêëíìîïóòôöõúùûüñç"
+_PLAIN    = "aaaaaeeeeiiiiooooouuuunc"
+_FOLD = str.maketrans(_ACCENTED, _PLAIN)
+
+def _fold(expr): 
+    """Lowercase + strip accents, inside SQL."""
+    return func.translate(func.lower(expr), _ACCENTED, _PLAIN)
+
+def _doc(*cols):
+    """One searchable document form serveral nullable text columns."""
+    return func.to_tsvector("simple", _fold(func.concat_ws(" ", *cols)))
+
+def _tsquery(q: str) -> str | None:
+    """ 'guari pane' -> 'guari:* & pane:*' for tsquery.  Every word must match; each word may be the 
+    start of a longer word, so results appear while you are still typing. 
+    Only letters and digits survive, so user input can't break tsquery syntax."""
+    words = re.findall(r"\w+", q.lower().translate(_FOLD))
+    return " & ".join(f"{w}:*" for w in words) or None
+
+@router.get("/search", response_model=SearchResults, tags=["search"])
+def search(q: str = Query(..., min_length=1, max_length=200), db: Session = Depends(get_db)):
+    tsq = _tsquery(q)
+    if tsq is None:
+        return SearchResults(query=q, claims=[], sources=[])
+    query = func.to_tsquery("simple", tsq)
+
+    # Claims: key, assertion, date label, notes, and the subject's name.
+    claim_doc = _doc(Claim.key, Claim.assertion, Claim.when_label, Claim.notes, Entity.name)
+    claims = db.scalars(
+        select(Claim)
+        .outerjoin(Claim.subject)
+        .where(claim_doc.op("@@")(query))
+        .order_by(func.ts_rank(claim_doc, query).desc(), Claim.key)
+        .options(*_CLAIM_LOAD)
+    ).all()
+
+    # Sources: key, author, title, date label, venue, publisher, notes.
+    source_doc = _doc(Source.key, Source.author, Source.title, Source.composed_label,
+                      Source.venue, Source.publisher, Source.notes)
+    sources = db.scalars(
+        select(Source)
+        .where(source_doc.op("@@")(query))
+        .order_by(func.ts_rank(source_doc, query).desc(), Source.key)
+    ).all()
+
+    return SearchResults(query=q, claims=[_claim_summary(c) for c in claims],
+                         sources=[_source_summary(s) for s in sources])
+

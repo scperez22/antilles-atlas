@@ -156,3 +156,45 @@ def test_map_client_is_served_without_shadowing_the_api(client):
     # The static mount is at "/", so make sure API routes still win.
     assert client.get("/claims").headers["content-type"].startswith("application/json")
     assert client.get("/geometries").json()["type"] == "FeatureCollection"
+
+# ---- search -----------------------------------------------------------------
+
+def _search(client, q):
+    r = client.get("/search", params={"q": q})
+    assert r.status_code == 200
+    body = r.json()
+    return [c["key"] for c in body["claims"]], [s["key"] for s in body["sources"]]
+
+
+def test_search_finds_claims_by_word(client):
+    claims, _ = _search(client, "Guarionex")
+    assert {"C005", "C012", "C013"} <= set(claims)
+
+
+def test_search_matches_word_starts_while_typing(client):
+    assert _search(client, "Guari") == _search(client, "Guarionex")
+
+
+def test_search_ignores_accents_and_case(client):
+    # "Pané" is spelled with an accent in the corpus; nobody types it that way.
+    claims, sources = _search(client, "PANE")
+    assert "pane-original" in sources
+    assert _search(client, "pané") == (claims, sources)
+
+
+def test_search_every_word_must_match(client):
+    claims, _ = _search(client, "Guarionex images")
+    assert "C005" in claims and "C012" not in claims   # C012 is about temperament, not images
+
+
+def test_search_finds_sources_by_author(client):
+    _, sources = _search(client, "las casas")
+    assert set(sources) >= {"lascasas-apologetica", "lascasas-historia"}
+
+
+def test_search_punctuation_only_returns_nothing(client):
+    assert _search(client, "!!! &|:*") == ([], [])
+
+
+def test_search_requires_a_query(client):
+    assert client.get("/search").status_code == 422
