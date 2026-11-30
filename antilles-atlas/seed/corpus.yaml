@@ -124,6 +124,52 @@ sources:
       Project Gutenberg vol. 2. Written decades after the events; Las Casas was
       an advocate for Indigenous people, which shapes how he portrays caciques.
 
+  # --- population of Hispaniola in 1492 (C015-C018) ---
+  - key: rosenblat-1967
+    author: Ángel Rosenblat
+    title: "La población de América en 1492: viejos y nuevos cálculos"
+    category: modern_synthesis
+    composed_label: "1967"
+    composed_range: [1967, 1968]
+    language: Spanish
+    publisher: El Colegio de México
+    place: México
+    notes: >
+      Low counter. Rosenblat is described in the literature as not supporting
+      the leyenda negra, a position that bears on a low estimate.
+  - key: cook-borah-1971
+    author: Sherburne F. Cook and Woodrow Borah
+    title: "Essays in Population History: Mexico and the Caribbean, vol. 1"
+    category: modern_synthesis
+    composed_label: "1971"
+    composed_range: [1971, 1972]
+    language: English
+    publisher: University of California Press
+    place: Berkeley
+    notes: >
+      High counters (Berkeley school). Their Hispaniola chapter works backward
+      from colonial tribute and repartimiento records.
+  - key: livi-bacci-2008
+    author: Massimo Livi Bacci
+    title: "Conquest: The Destruction of the American Indios"
+    category: modern_synthesis
+    language: English
+    notes: >
+      VERIFY publisher and year of the English edition before citing.
+      Figure and page taken from N. D. Cook's review (Project MUSE).
+  - key: fernandes-2021
+    author: Daniel M. Fernandes et al.
+    title: A genetic history of the pre-contact Caribbean
+    category: peer_reviewed_archaeology
+    composed_label: "2021"
+    composed_range: [2020, 2022]
+    language: English
+    venue: Nature 590:103-110
+    doi: 10.1038/s41586-020-03053-2
+    notes: >
+      Ancient DNA, 174 new individuals. Estimates EFFECTIVE population size;
+      the step to census size (at most ~10x) is the authors' assumption.
+
 derivations:
   - {origin: pane-original, derived: colon-historie, kind: copy}
   - {origin: colon-historie, derived: ulloa-1571, kind: translation}
@@ -321,6 +367,82 @@ claims:
           whose shrine was attacked. Split out of C005 by the one-assertion rule.
     notes: Irving (1828) doubts Guarionex had any hand in it; secondary, not loaded.
 
+  - key: C015
+    assertion: The Indigenous population of Hispaniola in 1492 was about 100,000.
+    kind: demographic
+    subject: taino-hispaniola
+    when_label: "1492"
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rosenblat-1967
+        role: supports
+        evidence_type: documentary
+        access: secondhand
+        proximity: modern
+        notes: >
+          Figure confirmed via N. D. Cook (Revista de Indias 2003, no. 227),
+          which also credits Amiama (1959) with the same number. Page in
+          Rosenblat: VERIFY.
+    notes: One of four estimates for the same quantity (C015-C018).
+
+  - key: C016
+    assertion: The Indigenous population of Hispaniola in 1492 numbered in the millions.
+    kind: demographic
+    subject: taino-hispaniola
+    when_label: "1492"
+    when_range: [1492, 1493]
+    research_status: in_progress
+    attachments:
+      - source: cook-borah-1971
+        role: supports
+        evidence_type: documentary
+        access: secondhand
+        proximity: modern
+    notes: >
+      Asserted as "millions" on purpose. Secondary accounts disagree on the
+      exact figure: Gerhard's review (Historia Mexicana) reports 8 million;
+      N. D. Cook (2003) reports a maximum of 14 million. Read vol. 1 before
+      narrowing it. in_progress until then.
+
+  - key: C017
+    assertion: The Indigenous population of Hispaniola in 1492 was most probably between 200,000 and 300,000.
+    kind: demographic
+    subject: taino-hispaniola
+    when_label: "1492"
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: livi-bacci-2008
+        role: supports
+        evidence_type: documentary
+        locus: p. 105
+        access: secondhand
+        proximity: modern
+        notes: Locus as quoted in N. D. Cook's review; VERIFY in the book.
+
+  - key: C018
+    assertion: >
+      The Indigenous population of Hispaniola before contact was too small to
+      have numbered in the hundreds of thousands; at most tens of thousands.
+    kind: demographic
+    subject: taino-hispaniola
+    when_label: before 1492
+    when_range: [1400, 1493]
+    research_status: researched
+    attachments:
+      - source: fernandes-2021
+        role: supports
+        evidence_type: material
+        notes: >
+          Material evidence, so access and proximity are left null (not
+          applicable), as the ClaimSource docstring says. Effective size
+          estimated at 500-1,500 minimum and 1,530-8,150 maximum; census size
+          assumed at most ten times that.
+    notes: >
+      when_range is approximate: the estimate covers the dozens of generations
+      before the sampled individuals, not one year.
+
 relations:
   - {from: C003, to: C002, kind: disputes}
 
@@ -330,3 +452,15 @@ relations:
     notes: >
       Tension in how the two friars portray Guarionex, not a direct
       contradiction: Las Casas does not discuss the images episode.
+
+
+  - from: C016
+    to: C015
+    kind: disputes
+  - from: C018
+    to: C016
+    kind: disputes
+    notes: Genetic estimate against documentary back-projection.
+  - from: C018
+    to: C017
+    kind: disputes
