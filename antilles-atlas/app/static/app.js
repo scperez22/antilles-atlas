@@ -218,11 +218,11 @@ function attachmentHTML(a) {
 const PROXIMITY = ["contemporary", "generational", "distant", "modern"];
 const ACCESS = ["direct", "informant", "secondhand"];
 
-function meter(label, value, scale, explain) {
+function meter(label, value, scale, explain, ifNull = "unknown") {
   // Filled segments = how strong this ONE dimension is. Unknown = empty, not weak.
   const filled = value == null ? 0 : scale.length - scale.indexOf(value);
   const segs = scale.map((_, i) => `<span class="seg${i < filled ? " on" : ""}"></span>`).join("");
-  const text = value == null ? `<span class="na">unknown</span>` : esc(words(value));
+  const text = value == null ? `<span class="na">${ifNull}</span>` : esc(words(value));
   return `<div class="ev-row">
       <div class="ev-label">${label}<span class="ev-explain">${explain}</span></div>
       <div class="meter" role="img" aria-label="${label}: ${value ?? "unknown"}">${segs}</div>
@@ -236,6 +236,9 @@ function evidenceHTML(e) {
   }
   const voices = e.independent_witnesses;
   const copies = e.shallowest_transmission;
+  // Access and proximity describe a person reporting. With no documentary.
+  // support (DNA, excavation), they don't apply' that's not the same as unknown.
+  const ifNull = e.evidence_types.includes("documentary") ? "unknown" : "not applicable";
   const extra = [
     e.qualifying_sources.length ? `Hedged by: ${e.qualifying_sources.map(esc).join(", ")}` : "",
     e.contradicting_sources.length ? `Contradicted by: ${e.contradicting_sources.map(esc).join(", ")}` : "",
@@ -247,8 +250,8 @@ function evidenceHTML(e) {
         <div class="ev-big">${voices}</div>
         <div class="ev-value">${voices === 1 ? "one voice" : `${voices} voices`}</div>
       </div>
-      ${meter("Closeness in time", e.closest_proximity, PROXIMITY, "how near the events it was written")}
-      ${meter("How the author knew", e.best_access, ACCESS, "saw it, was told, or read it")}
+      ${meter("Closeness in time", e.closest_proximity, PROXIMITY, "how near the events it was written", ifNull)}
+      ${meter("How the author knew", e.best_access, ACCESS, "saw it, was told, or read it", ifNull)}
       <div class="ev-row">
         <div class="ev-label">Times copied<span class="ev-explain">steps from the original text</span></div>
         <div class="ev-big">${copies ?? "?"}</div>
