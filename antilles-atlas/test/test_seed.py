@@ -27,8 +27,8 @@ def claim(db, key):
 
 def test_real_corpus_loads(db, corpus):
     counts = load_seed(db, corpus, SEED_DIR)
-    assert counts == dict(entities=4, sources=18, derivations=8, claims=20,
-                          attachments=17, boundaries=3, relations=6)
+    assert counts == dict(entities=9, sources=18, derivations=8, claims=30,
+                          attachments=27, boundaries=13, relations=6)
 
 
 def test_unsourced_popular_claim_reads_researched_not_unresearched(db, corpus):
@@ -198,3 +198,34 @@ def test_rouse_and_veloz_maggiolo_are_not_independent_of_danville(db, corpus):
     src = {s.key: s for s in db.scalars(select(Source)).all()}
     assert not independent(src["rouse-1948"], src["danville-1731"])
     assert not independent(src["veloz-maggiolo-1972"], src["rouse-1948"])
+
+
+def test_rouse_and_veloz_maggiolo_each_divide_the_whole_island(db, corpus):
+    """Fig. 16 traced in full: six territories per map, tiling Hispaniola with
+    almost no overlap. Veloz Maggiolo's Ciguayo-Macorís zone sits INSIDE his
+    Maguá, so it is left out of his overlap check."""
+    load_seed(db, corpus, SEED_DIR)
+    for label, nested in [("rouse-1948", None), ("veloz-maggiolo-1972", "C034")]:
+        rows = db.execute(text("""
+            SELECT c.key FROM claim c JOIN boundary_geometry b ON b.claim_id = c.id
+            WHERE b.interpretation_label = :l ORDER BY c.key"""), {"l": label}).scalars().all()
+        assert len(rows) == 6, (label, rows)
+        overlap_km2 = db.scalar(text("""
+            SELECT coalesce(sum(ST_Area(ST_Intersection(a.geom, b.geom)::geography)) / 1e6, 0)
+            FROM boundary_geometry a JOIN claim ca ON ca.id = a.claim_id,
+                 boundary_geometry b JOIN claim cb ON cb.id = b.claim_id
+            WHERE a.interpretation_label = :l AND b.interpretation_label = :l
+              AND ca.key < cb.key AND ca.key IS DISTINCT FROM :n AND cb.key IS DISTINCT FROM :n
+        """), {"l": label, "n": nested})
+        assert overlap_km2 < 1500, (label, overlap_km2)
+
+
+def test_ciguayo_zone_lies_inside_veloz_maggiolos_magua(db, corpus):
+    """He folded Rouse's Ciguayo province into Maguá (Herrera Malatesta 2018: 95)."""
+    load_seed(db, corpus, SEED_DIR)
+    share = db.scalar(text("""
+        SELECT ST_Area(ST_Intersection(z.geom, m.geom)::geography) / ST_Area(z.geom::geography)
+        FROM boundary_geometry z JOIN claim cz ON cz.id = z.claim_id,
+             boundary_geometry m JOIN claim cm ON cm.id = m.claim_id
+        WHERE cz.key = 'C034' AND cm.key = 'C033'"""))
+    assert share > 0.9

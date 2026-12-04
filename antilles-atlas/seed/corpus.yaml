@@ -36,6 +36,30 @@ entities:
     notes: >
       First person entity. Claims about her character and death point here;
       claims about who ruled Xaraguá (C019) stay on xaragua, like C006.
+  - key: marien
+    name: Marién
+    kind: polity
+    notes: One of the five cacicazgos of the popular model (Guacanagarí's). Entered as a polity for the same reason as xaragua.
+  - key: magua
+    name: Maguá
+    kind: polity
+    notes: One of the five cacicazgos of the popular model (Guarionex's).
+  - key: maguana
+    name: Maguana
+    kind: polity
+    notes: One of the five cacicazgos of the popular model (Caonabo's).
+  - key: higuey
+    name: Higüey
+    kind: polity
+    notes: One of the five cacicazgos of the popular model (Cayacoa's).
+  - key: ciguayo
+    name: Ciguayo territory
+    kind: region
+    notes: >
+      A territory named after the people Las Casas called Ciguayos. Rouse (1948)
+      drew it as a sixth province; Veloz Maggiolo (1972) folded it into Maguá as
+      a Ciguayo-Macorís zone. Herrera Malatesta (2018: 94-95) argues neither
+      label maps cleanly onto an ethnic group.
 
 sources:
   # --- the Pané chain: four rows, one lost ---
@@ -662,6 +686,304 @@ claims:
           figure's coastline, not the modern coast.
     notes: >
       Cites Charlevoix and Rouse (C011, C024), so it shares their lineage.
+
+
+  - key: C026
+    assertion: Marién (Rouse's province 1) occupied approximately the extent Rouse (1948) maps.
+    kind: claimed_boundary
+    subject: marien
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rouse-1948
+        role: supports
+        evidence_type: documentary
+        locus: p. 529 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/rouse-1948-marien.geojson
+        interpretation_label: rouse-1948
+        source_figure: "Rouse 1948: 529, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          Rouse's original page. Same affine fit as C024 (median coast error
+          2.2 km, 90% within 6.2 km). Dotted boundary lines were joined before
+          tracing.
+    notes: >
+      Rouse numbers his provinces without names in the reproduction. The
+      number-to-name match here follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes, plus the Ciguayo province Rouse added
+      (2018: 94). VERIFY against the legend on Rouse 1948 p. 529. Same lineage
+      as C024: a redrawing of d'Anville/Charlevoix 1731, not an independent
+      attestation.
+
+  - key: C027
+    assertion: Maguana (Rouse's province 2) occupied approximately the extent Rouse (1948) maps.
+    kind: claimed_boundary
+    subject: maguana
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rouse-1948
+        role: supports
+        evidence_type: documentary
+        locus: p. 529 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/rouse-1948-maguana.geojson
+        interpretation_label: rouse-1948
+        source_figure: "Rouse 1948: 529, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          Rouse's original page. Same affine fit as C024 (median coast error
+          2.2 km, 90% within 6.2 km). Dotted boundary lines were joined before
+          tracing.
+    notes: >
+      Rouse numbers his provinces without names in the reproduction. The
+      number-to-name match here follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes, plus the Ciguayo province Rouse added
+      (2018: 94). VERIFY against the legend on Rouse 1948 p. 529. Same lineage
+      as C024: a redrawing of d'Anville/Charlevoix 1731, not an independent
+      attestation.
+
+  - key: C028
+    assertion: Maguá (Rouse's province 3) occupied approximately the extent Rouse (1948) maps.
+    kind: claimed_boundary
+    subject: magua
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rouse-1948
+        role: supports
+        evidence_type: documentary
+        locus: p. 529 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/rouse-1948-magua.geojson
+        interpretation_label: rouse-1948
+        source_figure: "Rouse 1948: 529, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          Rouse's original page. Same affine fit as C024 (median coast error
+          2.2 km, 90% within 6.2 km). Dotted boundary lines were joined before
+          tracing.
+    notes: >
+      Rouse numbers his provinces without names in the reproduction. The
+      number-to-name match here follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes, plus the Ciguayo province Rouse added
+      (2018: 94). VERIFY against the legend on Rouse 1948 p. 529. Same lineage
+      as C024: a redrawing of d'Anville/Charlevoix 1731, not an independent
+      attestation.
+
+  - key: C029
+    assertion: Higüey (Rouse's province 5) occupied approximately the extent Rouse (1948) maps.
+    kind: claimed_boundary
+    subject: higuey
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rouse-1948
+        role: supports
+        evidence_type: documentary
+        locus: p. 529 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/rouse-1948-higuey.geojson
+        interpretation_label: rouse-1948
+        source_figure: "Rouse 1948: 529, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          Rouse's original page. Same affine fit as C024 (median coast error
+          2.2 km, 90% within 6.2 km). Dotted boundary lines were joined before
+          tracing.
+          The thin southeastern tip in the figure was cut off by the boundary line during tracing and is missing.
+    notes: >
+      Rouse numbers his provinces without names in the reproduction. The
+      number-to-name match here follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes, plus the Ciguayo province Rouse added
+      (2018: 94). VERIFY against the legend on Rouse 1948 p. 529. Same lineage
+      as C024: a redrawing of d'Anville/Charlevoix 1731, not an independent
+      attestation.
+
+  - key: C030
+    assertion: A Ciguayo territory (Rouse's province 6) occupied approximately the extent Rouse (1948) maps.
+    kind: claimed_boundary
+    subject: ciguayo
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rouse-1948
+        role: supports
+        evidence_type: documentary
+        locus: p. 529 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/rouse-1948-ciguayo.geojson
+        interpretation_label: rouse-1948
+        source_figure: "Rouse 1948: 529, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          Rouse's original page. Same affine fit as C024 (median coast error
+          2.2 km, 90% within 6.2 km). Dotted boundary lines were joined before
+          tracing.
+    notes: >
+      Rouse numbers his provinces without names in the reproduction. The
+      number-to-name match here follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes, plus the Ciguayo province Rouse added
+      (2018: 94). VERIFY against the legend on Rouse 1948 p. 529. Same lineage
+      as C024: a redrawing of d'Anville/Charlevoix 1731, not an independent
+      attestation.
+
+  - key: C031
+    assertion: Marién (Veloz Maggiolo's region 1) occupied approximately the extent Veloz Maggiolo (1972) maps.
+    kind: claimed_boundary
+    subject: marien
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: veloz-maggiolo-1972
+        role: supports
+        evidence_type: documentary
+        locus: p. 235 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/veloz-maggiolo-1972-marien.geojson
+        interpretation_label: veloz-maggiolo-1972
+        source_figure: "Veloz Maggiolo 1972: 235, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          the original page. Same affine fit as C025 (median coast error 1.5 km,
+          90% within 4.5 km). Follows the figure's coastline, not the modern coast.
+    notes: >
+      Veloz Maggiolo numbers his regions without names in the reproduction. The
+      number-to-name match follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes. VERIFY against Veloz Maggiolo 1972
+      p. 235. Cites Charlevoix and Rouse, so it shares their lineage (C025).
+
+  - key: C032
+    assertion: Maguana (Veloz Maggiolo's region 3) occupied approximately the extent Veloz Maggiolo (1972) maps.
+    kind: claimed_boundary
+    subject: maguana
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: veloz-maggiolo-1972
+        role: supports
+        evidence_type: documentary
+        locus: p. 235 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/veloz-maggiolo-1972-maguana.geojson
+        interpretation_label: veloz-maggiolo-1972
+        source_figure: "Veloz Maggiolo 1972: 235, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          the original page. Same affine fit as C025 (median coast error 1.5 km,
+          90% within 4.5 km). Follows the figure's coastline, not the modern coast.
+    notes: >
+      Veloz Maggiolo numbers his regions without names in the reproduction. The
+      number-to-name match follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes. VERIFY against Veloz Maggiolo 1972
+      p. 235. Cites Charlevoix and Rouse, so it shares their lineage (C025).
+
+  - key: C033
+    assertion: Maguá (Veloz Maggiolo's region 4, including its Ciguayo-Macorís zone) occupied approximately the extent Veloz Maggiolo (1972) maps.
+    kind: claimed_boundary
+    subject: magua
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: veloz-maggiolo-1972
+        role: supports
+        evidence_type: documentary
+        locus: p. 235 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/veloz-maggiolo-1972-magua.geojson
+        interpretation_label: veloz-maggiolo-1972
+        source_figure: "Veloz Maggiolo 1972: 235, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          the original page. Same affine fit as C025 (median coast error 1.5 km,
+          90% within 4.5 km). Follows the figure's coastline, not the modern coast.
+    notes: >
+      Veloz Maggiolo numbers his regions without names in the reproduction. The
+      number-to-name match follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes. VERIFY against Veloz Maggiolo 1972
+      p. 235. Cites Charlevoix and Rouse, so it shares their lineage (C025).
+
+  - key: C034
+    assertion: A Ciguayo-Macorís zone inside Maguá (north of the dashed line in Veloz Maggiolo's region 4) occupied approximately the extent Veloz Maggiolo (1972) maps.
+    kind: claimed_boundary
+    subject: ciguayo
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: veloz-maggiolo-1972
+        role: supports
+        evidence_type: documentary
+        locus: p. 235 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/veloz-maggiolo-1972-ciguayo-macoris.geojson
+        interpretation_label: veloz-maggiolo-1972
+        source_figure: "Veloz Maggiolo 1972: 235, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          the original page. Same affine fit as C025 (median coast error 1.5 km,
+          90% within 4.5 km). Follows the figure's coastline, not the modern coast.
+          The dashed line was closed by thickening it, so this zone's southern edge sits slightly inside the line.
+    notes: >
+      Veloz Maggiolo numbers his regions without names in the reproduction. The
+      number-to-name match follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes. VERIFY against Veloz Maggiolo 1972
+      p. 235. Cites Charlevoix and Rouse, so it shares their lineage (C025).
+
+  - key: C035
+    assertion: Higüey (Veloz Maggiolo's region 5) occupied approximately the extent Veloz Maggiolo (1972) maps.
+    kind: claimed_boundary
+    subject: higuey
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: veloz-maggiolo-1972
+        role: supports
+        evidence_type: documentary
+        locus: p. 235 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/veloz-maggiolo-1972-higuey.geojson
+        interpretation_label: veloz-maggiolo-1972
+        source_figure: "Veloz Maggiolo 1972: 235, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          the original page. Same affine fit as C025 (median coast error 1.5 km,
+          90% within 4.5 km). Follows the figure's coastline, not the modern coast.
+    notes: >
+      Veloz Maggiolo numbers his regions without names in the reproduction. The
+      number-to-name match follows the five-cacicazgo geography Herrera
+      Malatesta (2018: 95-96) describes. VERIFY against Veloz Maggiolo 1972
+      p. 235. Cites Charlevoix and Rouse, so it shares their lineage (C025).
 
 
 relations:

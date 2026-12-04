@@ -217,7 +217,10 @@ def list_geometries(
     db: Session = Depends(get_db),
 ):
     stmt = (
-        select(BoundaryGeometry, func.ST_AsGeoJSON(BoundaryGeometry.geom, 6))
+        select(BoundaryGeometry, func.ST_AsGeoJSON(BoundaryGeometry.geom, 6),
+               # A point guaranteed inside the polygon, for the map label.
+               func.ST_X(func.ST_PointOnSurface(BoundaryGeometry.geom)),
+               func.ST_Y(func.ST_PointOnSurface(BoundaryGeometry.geom)))
         .join(BoundaryGeometry.claim)
         .options(selectinload(BoundaryGeometry.claim).options(*_CLAIM_LOAD))
         .order_by(Claim.key, BoundaryGeometry.id)
@@ -229,7 +232,7 @@ def list_geometries(
         stmt = stmt.where(func.ST_Intersects(BoundaryGeometry.geom, func.ST_MakeEnvelope(w, s, e, n, 4326)))
 
     features = []
-    for b, geojson in db.execute(stmt).all():
+    for b, geojson, lx, ly in db.execute(stmt).all():
         c = b.claim
         features.append({
             "type": "Feature",
@@ -243,6 +246,7 @@ def list_geometries(
                 "imprecision": b.imprecision,
                 "when_label": c.when_label,
                 "sourcing_status": sourcing_status(c),
+                "label_point": [round(lx, 5), round(ly, 5)],
             },
         })
     return {"type": "FeatureCollection", "features": features}

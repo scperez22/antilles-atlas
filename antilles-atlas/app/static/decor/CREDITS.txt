@@ -1,0 +1,4 @@
+
+Map land (land.geojson): NOAA GLOBE 30-arc-second elevation data (public
+domain), via the global-land-mask Python package; simplified to ~0.004 degrees.
+No tile service is used, so the map needs no API key and works offline.

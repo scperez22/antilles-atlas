@@ -1,0 +1,5 @@
+Save the coquí recording here as:  coqui.mp3
+From: xeno-canto XC890511 (Chris Harrison, Naguabo, Puerto Rico)
+Check the license shown on the recording page and keep the credit
+(it is in the button's tooltip in index.html).
+Until the file is here, the coquí button disappears after the first click.

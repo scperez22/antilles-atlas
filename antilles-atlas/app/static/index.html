@@ -6,27 +6,83 @@
   <title>Antilles Atlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,300..900&display=swap" rel="stylesheet">
   <!-- Pinned to the same version scratch/preview.py used. -->
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <link href="/style.css?v=2" rel="stylesheet">
+  <link href="/style.css?v=11" rel="stylesheet">
 </head>
 <body>
-  <main class="layout">
-    <div class="map-wrap">
-      <div id="map" aria-label="Map of boundary claims"></div>
-      <p id="map-empty" class="map-empty" hidden></p>
-    </div>
+  <!-- Scenery: sky, sea, sand, a palm, and bubbles. Decorative only. -->
+  <div class="scene" aria-hidden="true">
+    <div class="clouds"></div>
+    <div class="sea"></div>
+    <div class="sand"></div>
+    <div class="bubbles"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
 
-    <aside class="panel">
+  <main class="layout">
+    <section class="window map-window">
+      <div class="titlebar">
+        <span class="tb-icon" aria-hidden="true"></span>
+        <span class="tb-title">Mapa de Hispaniola, c. 1492</span>
+        <span class="tb-buttons" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+      </div>
+      <div class="map-wrap">
+        <div id="map" aria-label="Map of boundary claims"></div>
+        <p id="map-empty" class="map-empty" hidden></p>
+        <div class="mapchips" role="group" aria-label="Whose map to show">
+          <span class="mapchips-q">Whose map?</span>
+          <button type="button" data-interp="danville-1731" aria-pressed="false">d'Anville 1731</button>
+          <button type="button" data-interp="rouse-1948" aria-pressed="true">Rouse 1948</button>
+          <button type="button" data-interp="veloz-maggiolo-1972" aria-pressed="false">Veloz Maggiolo 1972</button>
+          <button type="button" data-interp="all" aria-pressed="false">All</button>
+        </div>
+        <div id="relics" class="relics" aria-label="Taíno objects: click one to see what is known about it"></div>
+        <div class="player">
+          <button type="button" id="coqui" class="gel play" aria-pressed="false" aria-label="Play the coquí"
+                  title="Coquí (Eleutherodactylus coqui), Puerto Rico. Recording: Chris Harrison, xeno-canto XC890511."></button>
+          <div class="player-text">
+            <span class="np">Now playing</span>
+            <span class="track">Coquí · Puerto Rico</span>
+          </div>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <!-- Any one of these file names works; the browser takes the first it finds. -->
+        <audio id="coqui-audio" loop preload="none">
+          <source src="/audio/coqui.mp3" type="audio/mpeg">
+          <source src="/audio/coqui.m4a" type="audio/mp4">
+          <source src="/audio/coqui.wav" type="audio/wav">
+          <source src="/audio/coqui.ogg" type="audio/ogg">
+        </audio>
+      </div>
+    </section>
+
+    <aside class="window panel">
+      <div class="titlebar">
+        <span class="tb-icon" aria-hidden="true"></span>
+        <span class="tb-title">Antilles Atlas</span>
+        <span class="tb-buttons" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+      </div>
+
       <header class="panel-head">
         <h1>Antilles Atlas</h1>
+        <p class="tagline">What outsiders wrote about the Taíno of Hispaniola, who wrote it, and what they had reason to get wrong.</p>
         <div class="search">
           <label for="search" class="visually-hidden">Search claims and sources</label>
           <input id="search" type="search" placeholder="Search claims and sources" autocomplete="off">
         </div>
-        
+      </header>
+
+      <nav class="tabs" aria-label="Browse">
+        <button type="button" data-tab="topics" aria-pressed="true">Topics</button>
+        <button type="button" data-tab="claims" aria-pressed="false">Claims</button>
+        <button type="button" data-tab="sources" aria-pressed="false">Sources</button>
+      </nav>
+
+      <section id="panel-body" class="panel-body" aria-live="polite"></section>
+
+      <div class="controls">
         <div class="year">
           <label for="year">Boundaries claimed for</label>
           <div class="year-control">
@@ -34,24 +90,30 @@
             <input id="year" type="number" min="-500" max="1550" step="1" value="1492">
             <button type="button" id="year-next" aria-label="Next year">›</button>
           </div>
-          <p class="year-hint">Negative years are BCE.</p>
         </div>
         <ul class="legend">
-          <li><span class="swatch sourced"></span><b>Sourced</b> at least one source supports or qualifies it</li>
-          <li><span class="swatch unproven"></span><b>Unproven</b> researched, and nothing supports it</li>
-          <li><span class="swatch pending"></span><b>Pending</b> research not finished</li>
+          <li><span class="swatch sourced"></span><b>Sourced</b></li>
+          <li><span class="swatch unproven"></span><b>Unproven</b></li>
+          <li><span class="swatch pending"></span><b>Pending</b></li>
         </ul>
-      </header>
-
-      <nav class="tabs" aria-label="Browse">
-        <button type="button" data-tab="claims" aria-pressed="true">Claims</button>
-        <button type="button" data-tab="sources" aria-pressed="false">Sources</button>
-      </nav>
-
-      <section id="panel-body" class="panel-body" aria-live="polite"></section>
+      </div>
+      <p class="year-hint statusbar">All three boundary maps show the island at contact (1492).</p>
     </aside>
   </main>
 
-  <script src="/app.js?v=2"></script>
+
+
+  <!-- Photo decorations, in front of the windows. Decorative only. -->
+  <div class="decor" aria-hidden="true">
+    <img class="d-palm" src="/decor/palm.webp" alt="">
+    <img class="d-flower f1" src="/decor/hibiscus-orange-pink.webp" alt="">
+    <img class="d-flower f2" src="/decor/hibiscus-red.webp" alt="">
+    <img class="d-flower f3" src="/decor/hibiscus-pink-yellow.webp" alt="">
+    <img class="d-flower f4" src="/decor/hibiscus-red-orange.webp" alt="">
+  </div>
+
+  <dialog id="art-dialog" class="art-dialog" aria-label="About this object"></dialog>
+
+  <script src="/app.js?v=11"></script>
 </body>
 </html>

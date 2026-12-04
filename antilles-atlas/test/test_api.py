@@ -198,3 +198,10 @@ def test_search_punctuation_only_returns_nothing(client):
 
 def test_search_requires_a_query(client):
     assert client.get("/search").status_code == 422
+
+def test_geometries_carry_a_label_point_inside_each_polygon(client):
+    """The map labels each territory at ST_PointOnSurface, which is always inside,
+    even for a hooked shape like Xaraguá where the centroid can fall in the sea."""
+    from shapely.geometry import Point, shape
+    for f in client.get("/geometries").json()["features"]:
+        assert shape(f["geometry"]).contains(Point(f["properties"]["label_point"]))
