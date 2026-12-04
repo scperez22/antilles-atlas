@@ -27,8 +27,8 @@ def claim(db, key):
 
 def test_real_corpus_loads(db, corpus):
     counts = load_seed(db, corpus, SEED_DIR)
-    assert counts == dict(entities=4, sources=15, derivations=5, claims=18,
-                          attachments=15, boundaries=1, relations=6)
+    assert counts == dict(entities=4, sources=18, derivations=8, claims=20,
+                          attachments=17, boundaries=3, relations=6)
 
 
 def test_unsourced_popular_claim_reads_researched_not_unresearched(db, corpus):
@@ -149,7 +149,7 @@ def test_real_danville_polygon_is_queryable_by_year(db, corpus):
                                          WHERE interpretation_label = 'danville-1731'))
         """), dict(y=year)).scalars().all()
 
-    assert hits(1492) == ["C011"]
+    assert "C011" in hits(1492)                # other real interpretations may overlap here too
     assert hits(1731) == []      # the map's date is the SOURCE's date, not the claim's
 
 
@@ -173,3 +173,28 @@ def test_missing_geometry_file_is_rejected(db, corpus, tmp_path):
     _with_boundary(corpus, "does-not-exist.geojson")
     with pytest.raises(SeedError, match="geometry file not found"):
         load_seed(db, corpus, tmp_path)
+
+
+def test_three_real_interpretations_of_xaragua_coexist(db, corpus):
+    """d'Anville (C011), Rouse (C024), Veloz Maggiolo (C025): three cited polygons
+    for the same place and year, stored side by side, none merged or preferred."""
+    load_seed(db, corpus, SEED_DIR)
+    rows = db.execute(text("""
+        SELECT c.key, b.interpretation_label FROM claim c
+        JOIN boundary_geometry b ON b.claim_id = c.id
+        WHERE c.when_range @> 1492 AND c.key IN ('C011', 'C024', 'C025')
+        ORDER BY c.key
+    """)).all()
+    assert [tuple(r) for r in rows] == [("C011", "danville-1731"),
+                                        ("C024", "rouse-1948"),
+                                        ("C025", "veloz-maggiolo-1972")]
+
+
+def test_rouse_and_veloz_maggiolo_are_not_independent_of_danville(db, corpus):
+    """Three polygons, one lineage: both modern maps descend from the 1731 map."""
+    from app.classify import independent
+    from app.models import Source
+    load_seed(db, corpus, SEED_DIR)
+    src = {s.key: s for s in db.scalars(select(Source)).all()}
+    assert not independent(src["rouse-1948"], src["danville-1731"])
+    assert not independent(src["veloz-maggiolo-1972"], src["rouse-1948"])

@@ -190,12 +190,62 @@ sources:
       Project at Vassar (English translation), now login-only: VERIFY against
       the Amador de los Ríos edition.
 
+  # --- twentieth-century boundary models of Xaragua (C024, C025) ---
+  - key: rouse-1948
+    author: Irving Rouse
+    title: The Arawak
+    category: modern_synthesis
+    composed_label: "1948"
+    composed_range: [1948, 1949]
+    language: English
+    publisher: Smithsonian Institution, Bureau of American Ethnology
+    place: Washington, D.C.
+    venue: "Handbook of South American Indians, vol. 4: The Circum-Caribbean Tribes (Bulletin 143), ed. J. H. Steward, pp. 507-546"
+    url: https://hdl.handle.net/10088/34600
+    notes: >
+      Map of "the aboriginal provinces of Hispaniola" on p. 529, captioned as
+      based on Charlevoix 1730-31. Adds a sixth province (Ciguayo) that
+      Charlevoix does not have, without explaining it (Herrera Malatesta 2018: 94).
+  - key: veloz-maggiolo-1972
+    author: Marcio Veloz Maggiolo
+    title: Arqueología prehistórica de Santo Domingo
+    category: modern_synthesis
+    composed_label: "1972"
+    composed_range: [1972, 1973]
+    language: Spanish
+    publisher: McGraw-Hill Far Eastern Publishers
+    place: Singapore
+    notes: >
+      Map on p. 235, "political division of the island into cacicazgos
+      according to Charlevoix, García and Rouse". Merges Rouse's Ciguayo
+      province into Maguá as a Ciguayo-Macorís zone. García not identified.
+  - key: herrera-malatesta-2018
+    author: Eduardo Herrera Malatesta
+    title: "Una isla, dos mundos: estudio arqueológico sobre el paisaje indígena de Haytí y su transformación al paisaje colonial de La Española (1200-1550)"
+    category: peer_reviewed_archaeology
+    composed_label: "2018"
+    composed_range: [2018, 2019]
+    language: Spanish
+    publisher: Sidestone Press
+    place: Leiden
+    url: https://hdl.handle.net/1887/61204
+    notes: >
+      Leiden doctoral dissertation, open access. Fig. 16 (p. 95) reproduces the
+      Charlevoix, Rouse 1948 and Veloz Maggiolo 1972 boundary maps side by side
+      in order to critique them; C024 and C025 were traced from that figure.
+      Same author as herrera-malatesta-2022 (C003).
+
 derivations:
   - {origin: pane-original, derived: colon-historie, kind: copy}
   - {origin: colon-historie, derived: ulloa-1571, kind: translation}
   - {origin: ulloa-1571, derived: arrom-edition, kind: reconstruction}
   - {origin: pane-original, derived: martyr-decades, kind: excerpt}
   - {origin: pane-original, derived: lascasas-apologetica, kind: excerpt}
+  # Rouse's map is captioned "based on Charlevoix"; Veloz Maggiolo's cites Charlevoix and Rouse.
+  # excerpt = partial use: each takes the boundary scheme, not the whole map.
+  - {origin: danville-1731, derived: rouse-1948, kind: excerpt}
+  - {origin: danville-1731, derived: veloz-maggiolo-1972, kind: excerpt}
+  - {origin: rouse-1948, derived: veloz-maggiolo-1972, kind: excerpt}
 
 claims:
   - key: C001
@@ -555,6 +605,64 @@ claims:
           Wording ("una muy notable mujer, muy prudente, muy graciosa ...
           amicísima de los cristianos") seen only as quoted in press coverage.
           Locus VERIFY; in_progress until found.
+
+  - key: C024
+    assertion: Xaraguá (Rouse's province 4, the cacicazgo of Behechio) occupied approximately the extent Rouse (1948) maps.
+    kind: claimed_boundary
+    subject: xaragua
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: rouse-1948
+        role: supports
+        evidence_type: documentary
+        locus: p. 529 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/rouse-1948-xaragua.geojson
+        interpretation_label: rouse-1948
+        source_figure: "Rouse 1948: 529, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          Rouse's original page. Fitted to a 1 km coastline by an affine
+          transform on the map's whole outline: median coast error 2.2 km, 90%
+          within 6.2 km. The reproduction cuts off the western end of the
+          southern peninsula; the polygon is closed at the figure edge
+          (about 73.6 W), so it under-states the westward extent Rouse drew.
+          Dotted boundary lines were joined before tracing.
+    notes: >
+      Descends from d'Anville/Charlevoix 1731 (C011) by Rouse's own caption, so
+      it is a redrawing of that tradition, not an independent attestation.
+
+  - key: C025
+    assertion: Jaragua (Veloz Maggiolo's region 2) occupied approximately the extent Veloz Maggiolo (1972) maps.
+    kind: claimed_boundary
+    subject: xaragua
+    when_label: at contact
+    when_range: [1492, 1493]
+    research_status: researched
+    attachments:
+      - source: veloz-maggiolo-1972
+        role: supports
+        evidence_type: documentary
+        locus: p. 235 (map)
+        access: secondhand
+        proximity: modern
+    boundaries:
+      - geojson: geo/veloz-maggiolo-1972-xaragua.geojson
+        interpretation_label: veloz-maggiolo-1972
+        source_figure: "Veloz Maggiolo 1972: 235, as reproduced in Herrera Malatesta 2018, fig. 16, p. 95"
+        imprecision: >
+          Traced by Claude from the reproduction (1101 x 881 px scan), not from
+          the original page. Fitted to a 1 km coastline by an affine transform on
+          the map's whole outline: median coast error 1.5 km, 90% within 4.5 km.
+          The lake drawn inside region 2 is included in the territory. Follows the
+          figure's coastline, not the modern coast.
+    notes: >
+      Cites Charlevoix and Rouse (C011, C024), so it shares their lineage.
+
 
 relations:
   - {from: C003, to: C002, kind: disputes}
